@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AdZero Help Center</title>
-  <meta name="description" content="Answers and contact details for AdZero, the ad blocker for iPhone, iPad and Android.">
+  <meta name="description" content="Answers and contact details for AdZero, the ad and tracker blocker for iPhone and iPad.">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -14,6 +14,7 @@
     <a class="brand" href="./"><img src="logo.svg" alt="">AdZero</a>
     <nav>
       <a href="./" aria-current="page">Help</a>
+      <a href="about/">About</a>
       <a href="privacy/">Privacy</a>
     </nav>
   </div>
@@ -23,7 +24,7 @@
   <section class="intro">
     <h1>AdZero Help Center</h1>
     <p class="lead">
-      Short answers to the things people ask us most. If your question isn’t here, scroll to the bottom and send us an email.
+      Short answers to the things people ask us most. If your question isn’t here, scroll to the bottom and get in touch.
     </p>
   </section>
 
@@ -32,26 +33,39 @@
 
     <h3>What does AdZero actually block?</h3>
     <p>
-      Requests to known ad networks, in-app ad providers, trackers and analytics services. The lists are built into the app,
-      so blocking works the moment you switch protection on.
+      Requests to known ad networks, in-app ad providers, trackers and crypto miners — those lists are on from the start.
+      Analytics services and social widgets (share buttons, embedded posts) can be switched on in Filters. The lists are
+      built into the app, so blocking works the moment you switch protection on.
     </p>
 
-    <h3>Why did my phone ask me to add a VPN profile?</h3>
+    <h3>Why did my iPhone ask me to add a VPN profile?</h3>
     <p>
-      Neither iOS nor Android lets an app filter domain lookups any other way. The “VPN” AdZero creates never leaves your
-      phone: it only catches DNS requests, drops the ones that point to ads and passes the rest to a public DNS server.
-      Websites, video and messages keep going over your regular connection.
+      iOS doesn’t let an app filter domain lookups any other way. The “VPN” AdZero creates never leaves your device: it
+      only catches DNS requests, drops the ones that point to ads and passes the rest to a public DNS server. Websites,
+      video and messages keep going over your regular connection.
     </p>
 
     <h3>How do I switch protection on or off?</h3>
     <p>
-      Tap the shield on the main screen. You can also disconnect AdZero from the VPN section of your phone’s system settings.
+      Tap the shield on the main screen. You can also disconnect AdZero in Settings → General → VPN &amp; Device Management.
+    </p>
+
+    <h3>What is the block log?</h3>
+    <p>
+      Every request AdZero blocked over the last 30 days, newest first. Search it, narrow it down by category, and tap a
+      domain to see why it was blocked and how often — and to allow or block it for good. The log stays on your device;
+      clear it with the trash button.
     </p>
 
     <h3>Which DNS server is used, and can I pick another one?</h3>
     <p>
       Cloudflare is used out of the box. Google Public DNS and Quad9 are also available under Settings → DNS server. Turn
       protection off first — the server can only be changed while AdZero is disconnected.
+    </p>
+
+    <h3>Can I use AdZero in Spanish?</h3>
+    <p>
+      Yes. AdZero speaks English and Spanish and follows your device’s language; you can also pick one in Settings → Language.
     </p>
   </section>
 
@@ -60,9 +74,9 @@
 
     <h3>A site or app broke after I turned AdZero on</h3>
     <p>
-      Some services load their content from the same domains they use for ads. Add the site under Settings → Allowed sites
-      and AdZero will leave it — and all its subdomains — alone. The Statistics screen lists the domains blocked most often,
-      which helps to find the culprit.
+      Some services load their content from the same domains they use for ads. Find the domain in the block log and tap
+      Always allow, or add the site under Settings → Allowed sites — AdZero will then leave it and all its subdomains alone.
+      If you switched on the Analytics category, try turning it off again: some apps won’t work without their analytics.
     </p>
 
     <h3>I still see some ads</h3>
@@ -73,15 +87,13 @@
 
     <h3>Protection keeps switching off</h3>
     <p>
-      On iPhone and iPad, enable Always on in AdZero’s Settings so it reconnects after a restart or a network change. On
-      Android this is a system option: open Settings → Network &amp; internet → VPN, tap the gear next to AdZero and turn on
-      Always-on VPN.
+      Enable Always on in AdZero’s Settings so it reconnects after a restart or a network change.
     </p>
 
     <h3>AdZero disconnected when I opened another VPN app</h3>
     <p>
-      That’s expected — your phone can run only one VPN at a time. Starting a different VPN turns AdZero off, and turning
-      AdZero on disconnects the other one.
+      That’s expected — iOS runs only one VPN at a time. Starting a different VPN turns AdZero off, and turning AdZero on
+      disconnects the other one.
     </p>
   </section>
 
@@ -90,17 +102,18 @@
 
     <h3>Do you see what I browse?</h3>
     <p>
-      No. AdZero has no servers and no sign-in, and the app contains no analytics. Blocking statistics are saved on your
-      phone only; clear them with Reset statistics in Settings or on the Statistics screen. The full picture is in the
-      <a href="privacy/">Privacy Policy</a>.
+      No. Filtering happens on your device, and the block log and statistics stay there. To improve the app, it sends us
+      anonymous usage events and crash reports — never the sites you visit or block, and nothing that identifies you. The
+      full picture is in the <a href="privacy/">Privacy Policy</a>.
     </p>
   </section>
 
   <section class="contact" id="contact">
     <h2>Still need help?</h2>
     <p>
-      Email us at <a href="mailto:joshua@dkbarakbookkeeping.com">joshua@dkbarakbookkeeping.com</a>. It speeds things up if
-      you mention your phone model, its iOS or Android version and the AdZero version listed in Settings.
+      Message us in the app under Settings → Help &amp; support, or email
+      <a href="mailto:joshua@dkbarakbookkeeping.com">joshua@dkbarakbookkeeping.com</a>. It speeds things up if you mention
+      your iPhone or iPad model, its iOS version and the AdZero version shown in Settings → About AdZero.
     </p>
     <a class="button" href="mailto:joshua@dkbarakbookkeeping.com?subject=AdZero%20question">Send an email</a>
   </section>
@@ -108,7 +121,7 @@
 
 <footer>
   <div class="wrap">
-    AdZero is published by D.K. BARAK BOOK KEEPING LTD. · <a href="privacy/">Privacy</a>
+    AdZero is published by D.K. BARAK BOOK KEEPING LTD. · <a href="about/">About</a> · <a href="privacy/">Privacy</a>
   </div>
 </footer>
 </body>
