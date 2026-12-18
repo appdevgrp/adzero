@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AdZero Privacy</title>
-  <meta name="description" content="How AdZero handles your information on iPhone, iPad and Android.">
+  <meta name="description" content="How AdZero handles your information on iPhone and iPad.">
   <link rel="icon" href="../logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
 </head>
@@ -14,6 +14,7 @@
     <a class="brand" href="../"><img src="../logo.svg" alt="">AdZero</a>
     <nav>
       <a href="../">Help</a>
+      <a href="../about/">About</a>
       <a href="./" aria-current="page">Privacy</a>
     </nav>
   </div>
@@ -22,24 +23,25 @@
 <main class="wrap">
   <section class="intro">
     <h1>Privacy at AdZero</h1>
-    <p class="muted">Last updated 19 November 2026</p>
+    <p class="muted">Last updated 18 December 2026 · applies to AdZero 1.1 and later</p>
     <p class="lead">
-      AdZero is an ad and tracker blocker for iPhone, iPad and Android, published by D.K. BARAK BOOK KEEPING LTD.
+      AdZero is an ad and tracker blocker for iPhone and iPad, published by D.K. BARAK BOOK KEEPING LTD.
       This page describes what the app does with information, in plain terms. When we say “we”, we mean the publisher.
     </p>
   </section>
 
   <section class="facts" aria-label="Key points">
-    <div class="fact"><strong>No servers</strong><span>We don’t run any backend for AdZero. Nothing the app does depends on us.</span></div>
+    <div class="fact"><strong>Filtering stays on the phone</strong><span>Lookups are checked on your device. Your browsing, statistics and block log never leave it.</span></div>
     <div class="fact"><strong>No accounts</strong><span>There is nothing to sign up for and no profile tied to you.</span></div>
-    <div class="fact"><strong>No tracking</strong><span>No analytics, ads, crash reporters or other third-party SDKs are included.</span></div>
-    <div class="fact"><strong>Stays on the phone</strong><span>Your settings and blocking statistics never leave the device.</span></div>
+    <div class="fact"><strong>Anonymous usage data</strong><span>The app tells us which features are used and when it crashes — without sites, identifiers or anything you type.</span></div>
+    <div class="fact"><strong>No ads, no selling</strong><span>AdZero shows no ads, and we never sell data or use it for advertising.</span></div>
   </section>
 
   <section>
     <h2>Who is responsible</h2>
     <p>
-      D.K. BARAK BOOK KEEPING LTD. develops and distributes AdZero. You can reach us about anything on this page at
+      D.K. BARAK BOOK KEEPING LTD. develops and distributes AdZero and decides what happens to the information described
+      here. You can reach us about anything on this page at
       <a href="mailto:joshua@dkbarakbookkeeping.com">joshua@dkbarakbookkeeping.com</a>.
     </p>
   </section>
@@ -47,30 +49,29 @@
   <section>
     <h2>What happens to your network traffic</h2>
     <p>
-      To filter ads, AdZero asks your phone for permission to add a VPN profile. It uses the operating system’s standard
-      tools for this — Network Extension on iPhone and iPad, <code>VpnService</code> on Android. Despite the name, this VPN
-      has no remote end: it is a small local filter that runs on the phone itself.
+      To filter ads, AdZero asks your iPhone or iPad for permission to add a VPN profile, using Apple’s Network Extension
+      framework. Despite the name, this VPN has no remote end: it is a small local filter that runs on the device itself.
     </p>
     <p>The filter is set up so that it only ever sees domain name (DNS) lookups:</p>
     <ul>
-      <li>The phone is told to send its DNS lookups to an address that exists only inside the filter. That address is the only thing routed into it.</li>
-      <li>For every lookup, AdZero compares the requested domain with the lists shipped inside the app and with the sites you have allowed.</li>
-      <li>If the domain belongs to an ad or tracking service, AdZero immediately replies that the domain does not exist. That lookup goes nowhere.</li>
+      <li>The device is told to send its DNS lookups to an address that exists only inside the filter. That address is the only thing routed into it.</li>
+      <li>For every lookup, AdZero compares the requested domain with the lists shipped inside the app, the filter categories you switched on and your own allowed and blocked sites.</li>
+      <li>If the domain should be blocked, AdZero immediately replies that it does not exist. That lookup goes nowhere.</li>
       <li>Any other lookup is passed on to the public DNS service you picked, and its answer is handed back to the app that asked.</li>
     </ul>
     <p>
       Pages, videos, downloads, messages and every other kind of traffic travel over your usual connection without
       entering the filter. AdZero cannot read them, and it never learns full web addresses or what is inside a connection.
-      The blocking lists are part of the app; it does not download them or anything else from us.
+      The blocking lists are part of the app and are not downloaded.
     </p>
   </section>
 
   <section>
     <h2>Public DNS services</h2>
     <p>
-      Lookups that aren’t blocked still have to be answered by someone, so AdZero sends them straight from your phone to
-      one of three public DNS services. Like any server your phone talks to, the service you choose receives the domain
-      being looked up and your phone’s public IP address.
+      Lookups that aren’t blocked still have to be answered by someone, so AdZero sends them straight from your device to
+      one of three public DNS services. Like any server your device talks to, the service you choose receives the domain
+      being looked up and your public IP address. We don’t receive these lookups.
     </p>
     <div class="table-scroll">
       <table>
@@ -105,54 +106,128 @@
   </section>
 
   <section>
-    <h2>What the app keeps on your phone</h2>
+    <h2>What the app keeps on your device</h2>
     <p>
-      AdZero saves a small amount of data in its own private storage on the device. On iPhone and iPad this storage is
-      shared only between the app and its filter extension. We never receive any of it.
+      AdZero saves data in its own private storage on the device, shared only between the app and its filter extension.
+      None of the following is ever sent to us.
     </p>
     <ul>
-      <li><strong>Preferences</strong> — the DNS service you picked, your allowed sites and, on iPhone and iPad, whether Always on is enabled.</li>
+      <li><strong>Preferences</strong> — the DNS service you picked, your allowed and blocked sites, the filter categories you switched on, the app language, whether Always on is enabled and whether you have seen the introduction.</li>
       <li><strong>Lookup counts</strong> — how many lookups happened and how many were blocked on each day. Days older than 30 days are discarded automatically.</li>
       <li><strong>Today by the hour</strong> — how many lookups were blocked in each hour of the current day, replaced every new day.</li>
       <li><strong>Top blocked domains</strong> — names of blocked domains with a count, up to 100 per day over the same 30 days.</li>
+      <li><strong>Block log</strong> — every blocked lookup with the domain name, the time and the list that matched it, so you can review it on the Block log screen. Entries older than 30 days are removed automatically, and the log never holds more than 20,000 of them.</li>
     </ul>
     <p>
-      Domains that were <em>allowed</em> are counted but their names are never written down. The statistics hold no IP
-      addresses, no web addresses and nothing about which app sent a lookup. The VPN profile itself lives in your phone’s
+      Domains that were <em>allowed</em> are counted but their names are never written down. None of this holds IP
+      addresses, web addresses or anything about which app sent a lookup. The VPN profile itself lives in your device’s
       system settings.
     </p>
     <p>
-      On iPhone and iPad this data can end up in an iCloud or computer backup that you make, the same as any app data; those
-      backups are yours and Apple’s, not ours. On Android, AdZero opts out of system backups.
+      The app also keeps the usage events described below until they have been delivered, for example while you are
+      offline. This data can end up in an iCloud or computer backup that you make, the same as any app data; those backups
+      are yours and Apple’s, not ours.
+    </p>
+  </section>
+
+  <section>
+    <h2>What the app sends to us</h2>
+
+    <h3>Settings for the app</h3>
+    <p>
+      When it starts, AdZero downloads a small settings file from our configuration service — for example the support
+      e-mail address, the links shown in the app and whether support messages are available. The request only names the app
+      and asks for its settings; it carries nothing about you or your device.
+    </p>
+
+    <h3>Anonymous usage events</h3>
+    <p>When you use the app, it sends short events to our analytics server. An event says what happened, such as:</p>
+    <ul>
+      <li>which screen was opened;</li>
+      <li>that protection was turned on or off, and whether it started;</li>
+      <li>that a filter category was switched, the DNS service or the language was changed, or a site was added to or removed from one of your lists — without the site;</li>
+      <li>that a help question, support messages or a link was opened.</li>
+    </ul>
+    <p>
+      Each event also carries the app version, the iOS version, the device model, the app language, the time, a random
+      number created when the app starts and forgotten when it closes, which only groups the events of one session, and,
+      while we try two versions of a setting, which of them the app got.
+    </p>
+    <p>
+      Events never contain the sites you visit or block, your block log or statistics, the sites on your lists, anything
+      you type, your name or e-mail, or any advertising or device identifier.
+    </p>
+
+    <h3>Crash reports</h3>
+    <p>
+      If the app crashes, a technical description of where in the code it happened is saved on the device and sent on the
+      next launch, with the same app version, iOS version and device model as above.
+    </p>
+
+    <h3>Your IP address</h3>
+    <p>
+      Like any server, ours see the IP address a connection comes from. The app doesn’t put it into events or reports, and
+      we don’t use it to identify or locate you.
+    </p>
+
+    <h3>Why, and for how long</h3>
+    <p>
+      We use these events and reports to understand which features people use, to find and fix bugs and to keep the app’s
+      settings up to date. Because they can’t be linked to you, we rely on our legitimate interest in running and improving
+      AdZero; you can object to it by writing to us. We keep them only as long as they help with that.
+    </p>
+  </section>
+
+  <section>
+    <h2>When you contact support</h2>
+    <p>
+      <strong>Messages in the app.</strong> Settings → Help &amp; support lets you write to our support team and read our
+      replies. This is provided by Zendesk, Inc., which stores the conversation on our behalf. You don’t need to sign in:
+      Zendesk keeps your messages with this installation of the app under an anonymous identifier. It holds the messages and
+      files you send, together with the app version, the platform and technical details the service needs to work. If you mention your
+      name or e-mail address in a message, we will have it too. Zendesk’s own handling of data is described in the
+      <a href="https://www.zendesk.com/company/agreements-and-terms/privacy-notice/" rel="noopener">Zendesk privacy notice</a>.
+    </p>
+    <p>
+      <strong>E-mail.</strong> If you write to us, we receive your e-mail address and your message and use them only to
+      reply.
+    </p>
+    <p>
+      We use what you send to answer your request, and keep the conversation as long as we need it for that and any
+      follow-up. Ask us at any time and we will delete it.
     </p>
   </section>
 
   <section>
     <h2>Things we never collect</h2>
-    <p>Since there is no AdZero server, none of the following reaches us:</p>
     <ul class="columns">
       <li>DNS lookups or browsing history</li>
-      <li>Statistics from the app</li>
-      <li>Name, email or phone number</li>
-      <li>IP address or location</li>
+      <li>Your block log or statistics</li>
+      <li>The sites on your lists</li>
+      <li>Location</li>
       <li>Contacts, photos or files</li>
       <li>Advertising ID or device IDs</li>
-      <li>Usage analytics or crash logs</li>
       <li>Payment details</li>
+      <li>Name, e-mail or phone — unless you send them to support</li>
     </ul>
     <p>
-      AdZero has no in-app purchases, sends no push notifications and does not sync to any cloud. If you have opted in to
-      sharing diagnostics with developers in your phone’s settings, Apple or Google may pass us anonymous crash reports and
-      aggregate usage figures through their developer consoles. We look at those only to fix bugs.
+      AdZero has no in-app purchases, shows no ads, sends no push notifications and does not sync to any cloud. If you have
+      opted in to sharing analytics with app developers in your device’s settings, Apple may pass us anonymous crash
+      reports and aggregate usage figures through App Store Connect. We look at those only to fix bugs.
     </p>
   </section>
 
   <section>
     <h2>Sharing and selling</h2>
     <p>
-      We don’t hold personal data, so there is nothing for us to sell, rent, share or use for advertising or profiling.
-      The only outside parties involved are the DNS service you choose, as explained above, and Apple or Google as the app
-      store and operating system provider, whose own policies cover their services.
+      We don’t sell or rent any information, and we don’t use it for advertising or profiling. AdZero doesn’t track you
+      across other companies’ apps or websites.
+    </p>
+    <p>
+      The only outside parties involved are service providers who work on our behalf — the hosting of our configuration
+      and analytics servers, and Zendesk for support messages — the DNS service you choose, as explained above, and Apple
+      as the app store and operating system provider, whose own policy covers its services. Our servers and service
+      providers may be located outside your country.
     </p>
   </section>
 
@@ -160,13 +235,14 @@
     <h2>Removing your data</h2>
     <ul>
       <li>Wipe the statistics with <strong>Reset statistics</strong>, found in Settings and on the Statistics screen.</li>
-      <li>Manage exceptions in <strong>Settings → Allowed sites</strong>.</li>
-      <li>Delete the VPN profile from your phone’s VPN settings at any time (iPhone and iPad: Settings → General → VPN &amp; Device Management; Android: Settings → Network &amp; internet → VPN).</li>
+      <li>Clear the block log with the trash button on the <strong>Block log</strong> screen.</li>
+      <li>Manage your lists in <strong>Settings → Allowed sites</strong> and <strong>Blocked sites</strong>.</li>
+      <li>Delete the VPN profile at any time in Settings → General → VPN &amp; Device Management.</li>
       <li>Uninstall AdZero to erase everything it stored, together with its VPN profile. Older backups you created keep their copy until you delete them.</li>
     </ul>
     <p>
-      There is nothing about you on our side to erase. Questions about lookups already sent to a DNS service should go to
-      that service.
+      Usage events and crash reports carry no identifier, so we can’t pick out the ones that came from your device. Support
+      conversations are deleted on request.
     </p>
   </section>
 
@@ -175,10 +251,10 @@
     <p>
       Privacy laws such as the GDPR in the EU and UK or the CCPA/CPRA in California give you rights over personal data a
       company holds about you — for example to see it, fix it, take it elsewhere, have it erased or object to how it is used,
-      as well as to complain to a data protection authority. We are happy to answer any such request, but in practice we
-      will have nothing to hand over, because the data AdZero creates exists only on your phone, where you control it
-      directly. We do not sell or share personal information as the CCPA defines those terms, and using your rights will
-      never affect how the app works for you.
+      as well as to complain to a data protection authority. Write to us and we will answer any such request. In practice
+      the only personal data we may hold is a support conversation; everything else AdZero creates is either anonymous or
+      exists only on your device, where you control it directly. We do not sell or share personal information as the CCPA
+      defines those terms, and using your rights will never affect how the app works for you.
     </p>
   </section>
 
@@ -186,7 +262,7 @@
     <h2>Children</h2>
     <p>
       AdZero is not aimed at children under 13, or under the age of digital consent where you live. We don’t knowingly
-      receive personal information from anyone; if you think a child has sent us some, write to us and we will delete it.
+      receive personal information from children; if you think a child has sent us some, write to us and we will delete it.
     </p>
   </section>
 
@@ -194,16 +270,18 @@
     <h2>Keeping data safe</h2>
     <p>
       Filtering happens on the device and only unblocked lookups leave it. Stored data sits in the app’s private storage,
-      out of reach of other apps and covered by the phone’s own encryption. No system is perfectly secure, so we also
-      suggest keeping a passcode on your phone.
+      out of reach of other apps and covered by the device’s own encryption. Settings, events, crash reports and
+      support messages travel over encrypted (HTTPS) connections. No system is perfectly secure, so we also suggest keeping a
+      passcode on your device.
     </p>
   </section>
 
   <section>
     <h2>Updates to this page</h2>
     <p>
-      If AdZero changes in a way that affects this policy, we will revise this page and its date. Any change that would
-      make the app collect information will be announced in the release notes or inside the app before it applies.
+      If AdZero changes in a way that affects this policy, we will revise this page and its date, and announce any change
+      in what the app collects in the release notes before it applies. Version 1.1 added the settings download, the
+      anonymous usage events, crash reports, support messages in the app and the on-device block log described above.
     </p>
   </section>
 
@@ -218,7 +296,7 @@
 
 <footer>
   <div class="wrap">
-    AdZero is published by D.K. BARAK BOOK KEEPING LTD. · <a href="../">Help</a>
+    AdZero is published by D.K. BARAK BOOK KEEPING LTD. · <a href="../">Help</a> · <a href="../about/">About</a>
   </div>
 </footer>
 </body>
