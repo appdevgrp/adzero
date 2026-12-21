@@ -23,7 +23,7 @@
 <main class="wrap">
   <section class="intro">
     <h1>Privacy at AdZero</h1>
-    <p class="muted">Last updated 18 December 2026 · applies to AdZero 1.1 and later</p>
+    <p class="muted">Last updated 21 December 2026 · applies to AdZero 1.1 and later</p>
     <p class="lead">
       AdZero is an ad and tracker blocker for iPhone and iPad, published by D.K. BARAK BOOK KEEPING LTD.
       This page describes what the app does with information, in plain terms. When we say “we”, we mean the publisher.
@@ -33,7 +33,7 @@
   <section class="facts" aria-label="Key points">
     <div class="fact"><strong>Filtering stays on the phone</strong><span>Lookups are checked on your device. Your browsing, statistics and block log never leave it.</span></div>
     <div class="fact"><strong>No accounts</strong><span>There is nothing to sign up for and no profile tied to you.</span></div>
-    <div class="fact"><strong>Anonymous usage data</strong><span>The app tells us which features are used and when it crashes — without sites, identifiers or anything you type.</span></div>
+    <div class="fact"><strong>Usage data and crash reports</strong><span>Our own analytics and Google Firebase tell us which features are used and when the app crashes — never the sites you visit or anything you type.</span></div>
     <div class="fact"><strong>No ads, no selling</strong><span>AdZero shows no ads, and we never sell data or use it for advertising.</span></div>
   </section>
 
@@ -124,8 +124,8 @@
       system settings.
     </p>
     <p>
-      The app also keeps the usage events described below until they have been delivered, for example while you are
-      offline. This data can end up in an iCloud or computer backup that you make, the same as any app data; those backups
+      The app, and the Firebase SDK inside it, also keep the usage data described below until it has been delivered, for
+      example while you are offline. This data can end up in an iCloud or computer backup that you make, the same as any app data; those backups
       are yours and Apple’s, not ours.
     </p>
   </section>
@@ -164,17 +164,39 @@
       next launch, with the same app version, iOS version and device model as above.
     </p>
 
+    <h3>Google Firebase</h3>
+    <p>
+      AdZero also includes two Google services, Google Analytics for Firebase and Firebase Crashlytics, which Google runs
+      for us. The app sends them no events of its own; they record only what they measure by themselves:
+    </p>
+    <ul>
+      <li>that the app was installed, opened or updated, and how long it was in use;</li>
+      <li>the app version, the iOS version, the device model, the language, and the approximate country and region, which Google works out from the IP address;</li>
+      <li>if the app crashes, a technical report of where in the code it happened, with the same device details.</li>
+    </ul>
+    <p>
+      This data is tied to a random identifier that Firebase creates for this installation of the app, and Firebase may
+      also use the identifier iOS gives our apps on this device (identifier for vendor). It is never linked to your name or
+      e-mail, and it never includes the sites you visit or block, your lists, block log or statistics, or anything you
+      type. AdZero never asks for permission to track you, so no advertising identifier (IDFA) is available to Firebase.
+      Google keeps analytics data for at most 14 months and crash reports for 90 days. How Google handles it is described
+      in <a href="https://firebase.google.com/support/privacy" rel="noopener">Privacy and Security in Firebase</a> and in
+      <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses information from sites
+      or apps that use its services</a>.
+    </p>
+
     <h3>Your IP address</h3>
     <p>
       Like any server, ours see the IP address a connection comes from. The app doesn’t put it into events or reports, and
-      we don’t use it to identify or locate you.
+      we don’t use it to identify or locate you. Google’s Firebase servers see it as well, as described above.
     </p>
 
     <h3>Why, and for how long</h3>
     <p>
       We use these events and reports to understand which features people use, to find and fix bugs and to keep the app’s
-      settings up to date. Because they can’t be linked to you, we rely on our legitimate interest in running and improving
-      AdZero; you can object to it by writing to us. We keep them only as long as they help with that.
+      settings up to date. None of it is linked to your name, and we rely on our legitimate interest in running and
+      improving AdZero; you can object to it by writing to us. We keep our own copies only as long as they help with that;
+      Firebase keeps its data for the periods given above.
     </p>
   </section>
 
@@ -204,9 +226,9 @@
       <li>DNS lookups or browsing history</li>
       <li>Your block log or statistics</li>
       <li>The sites on your lists</li>
-      <li>Location</li>
+      <li>Precise location</li>
       <li>Contacts, photos or files</li>
-      <li>Advertising ID or device IDs</li>
+      <li>Advertising ID (IDFA)</li>
       <li>Payment details</li>
       <li>Name, e-mail or phone — unless you send them to support</li>
     </ul>
@@ -225,7 +247,8 @@
     </p>
     <p>
       The only outside parties involved are service providers who work on our behalf — the hosting of our configuration
-      and analytics servers, and Zendesk for support messages — the DNS service you choose, as explained above, and Apple
+      and analytics servers, Google for Firebase analytics and crash reports, and Zendesk for support messages — the DNS
+      service you choose, as explained above, and Apple
       as the app store and operating system provider, whose own policy covers its services. Our servers and service
       providers may be located outside your country.
     </p>
@@ -241,8 +264,9 @@
       <li>Uninstall AdZero to erase everything it stored, together with its VPN profile. Older backups you created keep their copy until you delete them.</li>
     </ul>
     <p>
-      Usage events and crash reports carry no identifier, so we can’t pick out the ones that came from your device. Support
-      conversations are deleted on request.
+      Our own usage events and crash reports carry no identifier, so we can’t pick out the ones that came from your device.
+      Firebase data is tied to the random installation identifier described above, not to you, and expires after the
+      periods given there. Support conversations are deleted on request.
     </p>
   </section>
 
@@ -252,8 +276,8 @@
       Privacy laws such as the GDPR in the EU and UK or the CCPA/CPRA in California give you rights over personal data a
       company holds about you — for example to see it, fix it, take it elsewhere, have it erased or object to how it is used,
       as well as to complain to a data protection authority. Write to us and we will answer any such request. In practice
-      the only personal data we may hold is a support conversation; everything else AdZero creates is either anonymous or
-      exists only on your device, where you control it directly. We do not sell or share personal information as the CCPA
+      the personal data involved is a support conversation and the Firebase data tied to an installation identifier;
+      everything else AdZero creates is either anonymous or exists only on your device, where you control it directly. We do not sell or share personal information as the CCPA
       defines those terms, and using your rights will never affect how the app works for you.
     </p>
   </section>
@@ -281,7 +305,8 @@
     <p>
       If AdZero changes in a way that affects this policy, we will revise this page and its date, and announce any change
       in what the app collects in the release notes before it applies. Version 1.1 added the settings download, the
-      anonymous usage events, crash reports, support messages in the app and the on-device block log described above.
+      anonymous usage events and crash reports, Google Firebase, support messages in the app and the on-device block log
+      described above.
     </p>
   </section>
 
